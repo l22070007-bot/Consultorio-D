@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pacientes — DentalVita</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Dental<strong>Vita</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="citas.html">Citas</a></li>
+      <li><a href="pacientes.html" class="active">Pacientes</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <a href="citas.html" class="btn-nav">Agendar Cita</a>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Gestión de Pacientes</h1>
+    <p>Administra el expediente y el historial de todos los pacientes del consultorio.</p>
+  </section>
+
+  <!-- STATS -->
+  <section style="background:var(--white); padding:2.5rem 4rem; display:flex; gap:2rem; flex-wrap:wrap; border-bottom:1px solid var(--border);">
+    <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">248</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Pacientes activos</div>
+    </div>
+    <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--gold);">12</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Citas pendientes hoy</div>
+    </div>
+    <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">38</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Nuevos este mes</div>
+    </div>
+    <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">4.9</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Calificación promedio</div>
+    </div>
+  </section>
+
+  <section class="patients-section">
+    <div class="table-header">
+      <h2>Listado de Pacientes</h2>
+      <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar paciente..." oninput="filterTable()" />
+        </div>
+        <button class="btn-primary" onclick="openModal()" style="padding:0.65rem 1.5rem; font-size:0.9rem;">+ Nuevo Paciente</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="patientsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre completo</th>
+            <th>Teléfono</th>
+            <th>Última visita</th>
+            <th>Tratamiento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Generado por JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="noResults" style="display:none; text-align:center; padding:3rem; color:var(--text-muted);">
+      No se encontraron pacientes con ese nombre.
+    </div>
+  </section>
+
+  <!-- MODAL NUEVO PACIENTE -->
+  <div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div style="background:var(--white); border-radius:var(--radius); padding:2.5rem; max-width:560px; width:90%; max-height:90vh; overflow-y:auto; position:relative;">
+      <button onclick="closeModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">✕</button>
+      <h2 style="font-family:'Playfair Display',serif; margin-bottom:0.5rem;">Nuevo Paciente</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:2rem;">Registra los datos del nuevo paciente.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre(s) *</label>
+          <input type="text" id="m_nombre" placeholder="Nombre" />
+        </div>
+        <div class="form-group">
+          <label>Apellidos *</label>
+          <input type="text" id="m_apellidos" placeholder="Apellidos" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="tel" id="m_tel" placeholder="(443) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Fecha de nacimiento</label>
+          <input type="date" id="m_fecha" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="m_email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label>Tratamiento</label>
+        <select id="m_tratamiento">
+          <option>Consulta general</option>
+          <option>Limpieza dental</option>
+          <option>Blanqueamiento</option>
+          <option>Ortodoncia</option>
+          <option>Implante dental</option>
+          <option>Endodoncia</option>
+          <option>Cirugía oral</option>
+          <option>Odontopediatría</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+        <button class="btn-primary" onclick="addPatient()" style="flex:1;">Guardar Paciente</button>
+        <button class="btn-outline" onclick="closeModal()" style="flex:1;">Cancelar</button>
+      </div>
+      <div id="modalSuccess" class="success-msg" style="margin-top:1rem;">✅ Paciente registrado exitosamente.</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">Dental<strong>Vita</strong></span></div>
+        <p>Cuidando tu sonrisa con profesionalismo y calidez desde 2009.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="citas.html">Citas</a></li>
+          <li><a href="pacientes.html">Pacientes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📍 Av. Madero 123, Col. Centro</li>
+          <li>📞 (443) 123-4567</li>
+          <li>✉️ info@dentalvita.mx</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 DentalVita. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script>
+    const tratamientos = ['Limpieza dental','Ortodoncia','Blanqueamiento','Implante dental','Endodoncia','Cirugía oral','Consulta general','Odontopediatría'];
+    const estados = ['activo','activo','activo','pendiente','completado'];
+
+    let patients = [
+      {id:'DV-001',nombre:'Ana Gutiérrez López',tel:'(443) 111-2233',visita:'12 Mar 2025',tratamiento:'Blanqueamiento',estado:'activo'},
+      {id:'DV-002',nombre:'Carlos Herrera Ríos',tel:'(443) 222-3344',visita:'10 Mar 2025',tratamiento:'Ortodoncia',estado:'activo'},
+      {id:'DV-003',nombre:'María Rodríguez Pérez',tel:'(443) 333-4455',visita:'08 Mar 2025',tratamiento:'Limpieza dental',estado:'completado'},
+      {id:'DV-004',nombre:'José Martínez García',tel:'(443) 444-5566',visita:'07 Mar 2025',tratamiento:'Implante dental',estado:'pendiente'},
+      {id:'DV-005',nombre:'Sofía Torres Vidal',tel:'(443) 555-6677',visita:'05 Mar 2025',tratamiento:'Endodoncia',estado:'activo'},
+      {id:'DV-006',nombre:'Luis González Mora',tel:'(443) 666-7788',visita:'03 Mar 2025',tratamiento:'Cirugía oral',estado:'completado'},
+      {id:'DV-007',nombre:'Patricia Jiménez Cruz',tel:'(443) 777-8899',visita:'01 Mar 2025',tratamiento:'Consulta general',estado:'pendiente'},
+      {id:'DV-008',nombre:'Roberto Sánchez Fuentes',tel:'(443) 888-9900',visita:'28 Feb 2025',tratamiento:'Blanqueamiento',estado:'activo'},
+    ];
+
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      if (data.length === 0) {
+        document.getElementById('noResults').style.display = 'block';
+        return;
+      }
+      document.getElementById('noResults').style.display = 'none';
+      data.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color:var(--text-muted); font-size:0.82rem;">${p.id}</td>
+          <td><strong style="font-size:0.92rem;">${p.nombre}</strong></td>
+          <td style="font-size:0.88rem;">${p.tel}</td>
+          <td style="font-size:0.88rem; color:var(--text-muted);">${p.visita}</td>
+          <td style="font-size:0.88rem;">${p.tratamiento}</td>
+          <td><span class="badge-status ${p.estado}">${p.estado.charAt(0).toUpperCase()+p.estado.slice(1)}</span></td>
+          <td>
+            <button class="action-btn">Ver</button>
+            <button class="action-btn">Editar</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      renderTable(patients.filter(p => p.nombre.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)));
+    }
+
+    function openModal() {
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modalSuccess').style.display = 'none';
+    }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    function addPatient() {
+      const nombre = document.getElementById('m_nombre').value;
+      const apellidos = document.getElementById('m_apellidos').value;
+      const tel = document.getElementById('m_tel').value;
+      const trat = document.getElementById('m_tratamiento').value;
+      if (!nombre || !apellidos || !tel) { alert('Completa los campos obligatorios.'); return; }
+
+      const newId = 'DV-' + String(patients.length + 1).padStart(3,'0');
+      const today = new Date();
+      const dateStr = today.getDate() + ' ' + ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][today.getMonth()] + ' ' + today.getFullYear();
+
+      patients.unshift({id:newId, nombre:nombre+' '+apellidos, tel:tel, visita:dateStr, tratamiento:trat, estado:'activo'});
+      renderTable(patients);
+      document.getElementById('modalSuccess').style.display = 'block';
+      setTimeout(closeModal, 1500);
+      ['m_nombre','m_apellidos','m_tel','m_email'].forEach(id => document.getElementById(id).value='');
+    }
+
+    renderTable(patients);
+  </script>
+</body>
+</html>

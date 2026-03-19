@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agendar Cita — DentalVita</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Dental<strong>Vita</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="citas.html" class="active">Citas</a></li>
+      <li><a href="pacientes.html">Pacientes</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <a href="citas.html" class="btn-nav">Agendar Cita</a>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Agendar Cita</h1>
+    <p>Reserva tu cita de forma rápida y sencilla. Nos pondremos en contacto para confirmar tu horario.</p>
+  </section>
+
+  <!-- MINI STATS -->
+  <section style="background:var(--white); padding:2.5rem 4rem; display:flex; justify-content:center; gap:3rem; border-bottom:1px solid var(--border);">
+    <div style="text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal); font-weight:700;">30 min</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Duración promedio</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal); font-weight:700;">24h</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Confirmación máx.</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal); font-weight:700;">Gratis</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Primera valoración</div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-card">
+      <h2>Nueva Cita</h2>
+      <p class="form-subtitle">Completa el formulario y nos contactaremos para confirmar tu cita.</p>
+
+      <div id="appointmentForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre(s) *</label>
+            <input type="text" id="nombre" placeholder="María" required />
+          </div>
+          <div class="form-group">
+            <label for="apellidos">Apellidos *</label>
+            <input type="text" id="apellidos" placeholder="Rodríguez Pérez" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" placeholder="(443) 123-4567" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fecha">Fecha preferida *</label>
+            <input type="date" id="fecha" required />
+          </div>
+          <div class="form-group">
+            <label for="hora">Hora preferida *</label>
+            <select id="hora" required>
+              <option value="">-- Selecciona --</option>
+              <option>09:00 am</option>
+              <option>09:30 am</option>
+              <option>10:00 am</option>
+              <option>10:30 am</option>
+              <option>11:00 am</option>
+              <option>11:30 am</option>
+              <option>12:00 pm</option>
+              <option>03:00 pm</option>
+              <option>03:30 pm</option>
+              <option>04:00 pm</option>
+              <option>04:30 pm</option>
+              <option>05:00 pm</option>
+              <option>05:30 pm</option>
+              <option>06:00 pm</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="servicio">Servicio requerido *</label>
+          <select id="servicio" required>
+            <option value="">-- Selecciona el servicio --</option>
+            <option>Consulta / Valoración general</option>
+            <option>Limpieza dental</option>
+            <option>Blanqueamiento dental</option>
+            <option>Ortodoncia</option>
+            <option>Extracción</option>
+            <option>Cirugía oral</option>
+            <option>Implante dental</option>
+            <option>Endodoncia (canal)</option>
+            <option>Odontopediatría</option>
+            <option>Carillas de porcelana</option>
+            <option>Diagnóstico digital</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notas">Notas adicionales</label>
+          <textarea id="notas" placeholder="¿Tienes algún dolor, alergia a anestesia u otra observación? Cuéntanos..."></textarea>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:0.75rem;">
+          <input type="checkbox" id="nuevo" style="width:auto; accent-color:var(--teal);" />
+          <label for="nuevo" style="margin:0; font-weight:400; cursor:pointer;">Soy paciente nuevo en DentalVita</label>
+        </div>
+
+        <div class="form-submit">
+          <button class="btn-primary" onclick="submitCita()" style="width:100%; font-size:1rem;">
+            Solicitar Cita
+          </button>
+        </div>
+
+        <div id="successMsg" class="success-msg">
+          ✅ ¡Cita solicitada con éxito! Te contactaremos en menos de 24 horas para confirmar tu horario.
+        </div>
+      </div>
+    </div>
+
+    <!-- PRÓXIMAS CITAS DEMO -->
+    <div style="max-width:700px; margin:3rem auto 0;">
+      <h3 style="font-family:'Playfair Display',serif; color:var(--dark); margin-bottom:1.5rem;">Citas del día de hoy</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Servicio</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00 am</td>
+            <td>Juan Pérez</td>
+            <td>Limpieza dental</td>
+            <td><span class="badge-status completado">Completado</span></td>
+          </tr>
+          <tr>
+            <td>10:30 am</td>
+            <td>Laura Sánchez</td>
+            <td>Ortodoncia (revisión)</td>
+            <td><span class="badge-status completado">Completado</span></td>
+          </tr>
+          <tr>
+            <td>12:00 pm</td>
+            <td>Roberto Méndez</td>
+            <td>Extracción molar</td>
+            <td><span class="badge-status activo">En curso</span></td>
+          </tr>
+          <tr>
+            <td>03:00 pm</td>
+            <td>Sofía Torres</td>
+            <td>Blanqueamiento</td>
+            <td><span class="badge-status pendiente">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td>04:30 pm</td>
+            <td>Miguel Ramírez</td>
+            <td>Implante dental</td>
+            <td><span class="badge-status pendiente">Pendiente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">Dental<strong>Vita</strong></span></div>
+        <p>Cuidando tu sonrisa con profesionalismo y calidez desde 2009.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="citas.html">Citas</a></li>
+          <li><a href="pacientes.html">Pacientes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📍 Av. Madero 123, Col. Centro</li>
+          <li>📞 (443) 123-4567</li>
+          <li>✉️ info@dentalvita.mx</li>
+          <li>🕐 Lun–Vie: 9am – 7pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 DentalVita. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script>
+    // Set minimum date to today
+    document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+    function submitCita() {
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const servicio = document.getElementById('servicio').value;
+
+      if (!nombre || !telefono || !fecha || !hora || !servicio) {
+        alert('Por favor, completa todos los campos obligatorios (*).');
+        return;
+      }
+
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+
+      // Reset form
+      ['nombre','apellidos','telefono','email','notas'].forEach(id => document.getElementById(id).value = '');
+      ['hora','servicio'].forEach(id => document.getElementById(id).selectedIndex = 0);
+      document.getElementById('fecha').value = '';
+      document.getElementById('nuevo').checked = false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — DentalVita</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Dental<strong>Vita</strong></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="citas.html">Citas</a></li>
+      <li><a href="pacientes.html">Pacientes</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
+    </ul>
+    <a href="citas.html" class="btn-nav">Agendar Cita</a>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Contáctanos</h1>
+    <p>¿Tienes preguntas? Estamos aquí para ayudarte. Escríbenos o llámanos con gusto.</p>
+  </section>
+
+  <section style="padding:5rem 4rem; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; max-width:1200px; margin:0 auto;">
+
+    <!-- INFO CONTACTO -->
+    <div>
+      <span class="section-tag">Información de contacto</span>
+      <h2 style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark); margin:1rem 0 2rem;">Estamos para servirte</h2>
+
+      <div style="display:flex; flex-direction:column; gap:1.75rem;">
+        <div style="display:flex; gap:1.25rem; align-items:flex-start;">
+          <div style="width:48px; height:48px; background:rgba(10,124,121,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;">📍</div>
+          <div>
+            <h4 style="font-size:0.95rem; color:var(--dark); margin-bottom:0.3rem;">Dirección</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">Av. Madero 123, Col. Centro<br/>Morelia, Michoacán, CP 58000</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1.25rem; align-items:flex-start;">
+          <div style="width:48px; height:48px; background:rgba(10,124,121,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;">📞</div>
+          <div>
+            <h4 style="font-size:0.95rem; color:var(--dark); margin-bottom:0.3rem;">Teléfono</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">(443) 123-4567</p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">WhatsApp: (443) 765-4321</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1.25rem; align-items:flex-start;">
+          <div style="width:48px; height:48px; background:rgba(10,124,121,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;">✉️</div>
+          <div>
+            <h4 style="font-size:0.95rem; color:var(--dark); margin-bottom:0.3rem;">Correo</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">info@dentalvita.mx</p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">citas@dentalvita.mx</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1.25rem; align-items:flex-start;">
+          <div style="width:48px; height:48px; background:rgba(10,124,121,0.1); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;">🕐</div>
+          <div>
+            <h4 style="font-size:0.95rem; color:var(--dark); margin-bottom:0.3rem;">Horarios</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Lunes – Viernes: 9:00 am – 7:00 pm</p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Sábados: 9:00 am – 2:00 pm</p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Domingos: Cerrado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa placeholder -->
+      <div style="margin-top:2.5rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); background:var(--cream); height:220px; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.9rem; text-align:center; padding:1rem;">
+        <div>
+          <div style="font-size:3rem; margin-bottom:0.5rem;">🗺️</div>
+          <p>Av. Madero 123, Col. Centro<br/>Morelia, Michoacán</p>
+          <a href="https://maps.google.com" target="_blank" style="color:var(--teal); font-size:0.85rem; font-weight:500;">Ver en Google Maps →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="form-card" style="margin:0;">
+      <h2>Envíanos un mensaje</h2>
+      <p class="form-subtitle">Te respondemos en menos de 24 horas en días hábiles.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" id="c_nombre" placeholder="Tu nombre" />
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" id="c_tel" placeholder="(443) 000-0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico *</label>
+        <input type="email" id="c_email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label>Asunto *</label>
+        <select id="c_asunto">
+          <option value="">-- Selecciona el asunto --</option>
+          <option>Información sobre servicios</option>
+          <option>Agendar o cambiar cita</option>
+          <option>Costos y planes de pago</option>
+          <option>Seguimiento de tratamiento</option>
+          <option>Urgencia dental</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje *</label>
+        <textarea id="c_mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="sendContact()" style="width:100%;">Enviar Mensaje</button>
+      <div id="contactSuccess" class="success-msg">✅ Mensaje enviado con éxito. Te contactaremos pronto.</div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">Dental<strong>Vita</strong></span></div>
+        <p>Cuidando tu sonrisa con profesionalismo y calidez desde 2009.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="citas.html">Citas</a></li>
+          <li><a href="pacientes.html">Pacientes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📍 Av. Madero 123, Col. Centro</li>
+          <li>📞 (443) 123-4567</li>
+          <li>✉️ info@dentalvita.mx</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 DentalVita. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script>
+    function sendContact() {
+      const nombre = document.getElementById('c_nombre').value;
+      const email = document.getElementById('c_email').value;
+      const asunto = document.getElementById('c_asunto').value;
+      const mensaje = document.getElementById('c_mensaje').value;
+      if (!nombre || !email || !asunto || !mensaje) { alert('Por favor completa todos los campos obligatorios.'); return; }
+      document.getElementById('contactSuccess').style.display = 'block';
+      ['c_nombre','c_tel','c_email','c_mensaje'].forEach(id => document.getElementById(id).value='');
+      document.getElementById('c_asunto').selectedIndex=0;
+    }
+  </script>
+</body>
+</html>
