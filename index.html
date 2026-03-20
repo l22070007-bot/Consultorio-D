@@ -211,6 +211,30 @@
       <p>© 2025 DentalVita. Todos los derechos reservados.</p>
     </div>
   </footer>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+  import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBXAPxkOT_JpDKo3CT_aabtNfTz-_OW7UM",
+    authDomain: "blackpink-c3818.firebaseapp.com",
+    projectId: "blackpink-c3818",
+    storageBucket: "blackpink-c3818.firebasestorage.app",
+    messagingSenderId: "726616231382",
+    appId: "1:726616231382:web:7b1c8902d89e5dc648a877"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  window.db = db;
+  window.auth = auth;
+  window.provider = provider;
+</script>
+</body>
 
 </body>
 </html>

@@ -29,18 +29,17 @@
     <p>Administra el expediente y el historial de todos los pacientes del consultorio.</p>
   </section>
 
-  <!-- STATS -->
   <section style="background:var(--white); padding:2.5rem 4rem; display:flex; gap:2rem; flex-wrap:wrap; border-bottom:1px solid var(--border);">
     <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
-      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">248</div>
+      <div id="statTotal" style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">—</div>
       <div style="font-size:0.85rem; color:var(--text-muted);">Pacientes activos</div>
     </div>
     <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
-      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--gold);">12</div>
+      <div id="statPendientes" style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--gold);">—</div>
       <div style="font-size:0.85rem; color:var(--text-muted);">Citas pendientes hoy</div>
     </div>
     <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
-      <div style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">38</div>
+      <div id="statNuevos" style="font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--teal);">—</div>
       <div style="font-size:0.85rem; color:var(--text-muted);">Nuevos este mes</div>
     </div>
     <div style="flex:1; min-width:160px; background:var(--cream); border-radius:var(--radius-sm); padding:1.5rem; border:1px solid var(--border); text-align:center;">
@@ -74,7 +73,7 @@
           </tr>
         </thead>
         <tbody id="tableBody">
-          <!-- Generado por JS -->
+          <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Cargando pacientes...</td></tr>
         </tbody>
       </table>
     </div>
@@ -84,13 +83,11 @@
     </div>
   </section>
 
-  <!-- MODAL NUEVO PACIENTE -->
   <div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
     <div style="background:var(--white); border-radius:var(--radius); padding:2.5rem; max-width:560px; width:90%; max-height:90vh; overflow-y:auto; position:relative;">
       <button onclick="closeModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">✕</button>
       <h2 style="font-family:'Playfair Display',serif; margin-bottom:0.5rem;">Nuevo Paciente</h2>
       <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:2rem;">Registra los datos del nuevo paciente.</p>
-
       <div class="form-row">
         <div class="form-group">
           <label>Nombre(s) *</label>
@@ -129,7 +126,7 @@
         </select>
       </div>
       <div style="display:flex; gap:1rem; margin-top:1.5rem;">
-        <button class="btn-primary" onclick="addPatient()" style="flex:1;">Guardar Paciente</button>
+        <button id="btnGuardar" class="btn-primary" onclick="addPatient()" style="flex:1;">Guardar Paciente</button>
         <button class="btn-outline" onclick="closeModal()" style="flex:1;">Cancelar</button>
       </div>
       <div id="modalSuccess" class="success-msg" style="margin-top:1rem;">✅ Paciente registrado exitosamente.</div>
@@ -163,20 +160,29 @@
     <div class="footer-bottom"><p>© 2025 DentalVita. Todos los derechos reservados.</p></div>
   </footer>
 
-  <script>
-    const tratamientos = ['Limpieza dental','Ortodoncia','Blanqueamiento','Implante dental','Endodoncia','Cirugía oral','Consulta general','Odontopediatría'];
-    const estados = ['activo','activo','activo','pendiente','completado'];
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, Timestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
-    let patients = [
-      {id:'DV-001',nombre:'Ana Gutiérrez López',tel:'(443) 111-2233',visita:'12 Mar 2025',tratamiento:'Blanqueamiento',estado:'activo'},
-      {id:'DV-002',nombre:'Carlos Herrera Ríos',tel:'(443) 222-3344',visita:'10 Mar 2025',tratamiento:'Ortodoncia',estado:'activo'},
-      {id:'DV-003',nombre:'María Rodríguez Pérez',tel:'(443) 333-4455',visita:'08 Mar 2025',tratamiento:'Limpieza dental',estado:'completado'},
-      {id:'DV-004',nombre:'José Martínez García',tel:'(443) 444-5566',visita:'07 Mar 2025',tratamiento:'Implante dental',estado:'pendiente'},
-      {id:'DV-005',nombre:'Sofía Torres Vidal',tel:'(443) 555-6677',visita:'05 Mar 2025',tratamiento:'Endodoncia',estado:'activo'},
-      {id:'DV-006',nombre:'Luis González Mora',tel:'(443) 666-7788',visita:'03 Mar 2025',tratamiento:'Cirugía oral',estado:'completado'},
-      {id:'DV-007',nombre:'Patricia Jiménez Cruz',tel:'(443) 777-8899',visita:'01 Mar 2025',tratamiento:'Consulta general',estado:'pendiente'},
-      {id:'DV-008',nombre:'Roberto Sánchez Fuentes',tel:'(443) 888-9900',visita:'28 Feb 2025',tratamiento:'Blanqueamiento',estado:'activo'},
-    ];
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXAPxkOT_JpDKo3CT_aabtNfTz-_OW7UM",
+      authDomain: "blackpink-c3818.firebaseapp.com",
+      projectId: "blackpink-c3818",
+      storageBucket: "blackpink-c3818.firebasestorage.app",
+      messagingSenderId: "726616231382",
+      appId: "1:726616231382:web:7b1c8902d89e5dc648a877"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let allPatients = [];
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+      return `${d.getDate()} ${meses[d.getMonth()]} ${d.getFullYear()}`;
+    }
 
     function renderTable(data) {
       const tbody = document.getElementById('tableBody');
@@ -186,53 +192,107 @@
         return;
       }
       document.getElementById('noResults').style.display = 'none';
-      data.forEach(p => {
+      data.forEach((p, i) => {
+        const idNum = String(i + 1).padStart(3, '0');
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td style="color:var(--text-muted); font-size:0.82rem;">${p.id}</td>
-          <td><strong style="font-size:0.92rem;">${p.nombre}</strong></td>
+          <td style="color:var(--text-muted); font-size:0.82rem;">DV-${idNum}</td>
+          <td><strong style="font-size:0.92rem;">${p.nombre} ${p.apellidos}</strong></td>
           <td style="font-size:0.88rem;">${p.tel}</td>
-          <td style="font-size:0.88rem; color:var(--text-muted);">${p.visita}</td>
+          <td style="font-size:0.88rem; color:var(--text-muted);">${formatDate(p.creadoEn)}</td>
           <td style="font-size:0.88rem;">${p.tratamiento}</td>
-          <td><span class="badge-status ${p.estado}">${p.estado.charAt(0).toUpperCase()+p.estado.slice(1)}</span></td>
-          <td>
-            <button class="action-btn">Ver</button>
-            <button class="action-btn">Editar</button>
-          </td>`;
+          <td><span class="badge-status activo">Activo</span></td>
+          <td><button class="action-btn">Ver</button></td>`;
         tbody.appendChild(tr);
       });
     }
 
-    function filterTable() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      renderTable(patients.filter(p => p.nombre.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)));
+    function updateStats(data) {
+      document.getElementById('statTotal').textContent = data.length;
+      const ahora = new Date();
+      const nuevos = data.filter(p => {
+        if (!p.creadoEn) return false;
+        const d = p.creadoEn.toDate ? p.creadoEn.toDate() : new Date(p.creadoEn);
+        return d.getMonth() === ahora.getMonth() && d.getFullYear() === ahora.getFullYear();
+      });
+      document.getElementById('statNuevos').textContent = nuevos.length;
     }
 
-    function openModal() {
+    async function cargarPacientes() {
+      try {
+        const q = query(collection(db, 'pacientes'), orderBy('creadoEn', 'desc'));
+        const snapshot = await getDocs(q);
+        allPatients = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderTable(allPatients);
+        updateStats(allPatients);
+      } catch (e) {
+        document.getElementById('tableBody').innerHTML =
+          '<tr><td colspan="7" style="text-align:center; color:red;">Error al cargar pacientes.</td></tr>';
+        console.error(e);
+      }
+    }
+
+    cargarPacientes();
+
+    window.filterTable = function () {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtrados = allPatients.filter(p =>
+        `${p.nombre} ${p.apellidos}`.toLowerCase().includes(q) ||
+        (p.tel && p.tel.includes(q))
+      );
+      renderTable(filtrados);
+    };
+
+    window.openModal = function () {
       document.getElementById('modal').style.display = 'flex';
       document.getElementById('modalSuccess').style.display = 'none';
-    }
-    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    };
 
-    function addPatient() {
-      const nombre = document.getElementById('m_nombre').value;
-      const apellidos = document.getElementById('m_apellidos').value;
-      const tel = document.getElementById('m_tel').value;
-      const trat = document.getElementById('m_tratamiento').value;
-      if (!nombre || !apellidos || !tel) { alert('Completa los campos obligatorios.'); return; }
+    window.closeModal = function () {
+      document.getElementById('modal').style.display = 'none';
+    };
 
-      const newId = 'DV-' + String(patients.length + 1).padStart(3,'0');
-      const today = new Date();
-      const dateStr = today.getDate() + ' ' + ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][today.getMonth()] + ' ' + today.getFullYear();
+    window.addPatient = async function () {
+      const nombre = document.getElementById('m_nombre').value.trim();
+      const apellidos = document.getElementById('m_apellidos').value.trim();
+      const tel = document.getElementById('m_tel').value.trim();
+      const email = document.getElementById('m_email').value.trim();
+      const fechaNac = document.getElementById('m_fecha').value;
+      const tratamiento = document.getElementById('m_tratamiento').value;
 
-      patients.unshift({id:newId, nombre:nombre+' '+apellidos, tel:tel, visita:dateStr, tratamiento:trat, estado:'activo'});
-      renderTable(patients);
-      document.getElementById('modalSuccess').style.display = 'block';
-      setTimeout(closeModal, 1500);
-      ['m_nombre','m_apellidos','m_tel','m_email'].forEach(id => document.getElementById(id).value='');
-    }
+      if (!nombre || !apellidos || !tel) {
+        alert('Completa los campos obligatorios.');
+        return;
+      }
 
-    renderTable(patients);
+      const btn = document.getElementById('btnGuardar');
+      btn.textContent = 'Guardando...';
+      btn.disabled = true;
+
+      try {
+        await addDoc(collection(db, 'pacientes'), {
+          nombre, apellidos, tel, email,
+          fechaNac, tratamiento,
+          estado: 'activo',
+          creadoEn: Timestamp.now()
+        });
+
+        document.getElementById('modalSuccess').style.display = 'block';
+        ['m_nombre','m_apellidos','m_tel','m_email'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('m_fecha').value = '';
+        document.getElementById('m_tratamiento').selectedIndex = 0;
+
+        await cargarPacientes();
+        setTimeout(closeModal, 1500);
+      } catch (e) {
+        alert('Error al guardar el paciente. Intenta de nuevo.');
+        console.error(e);
+      } finally {
+        btn.textContent = 'Guardar Paciente';
+        btn.disabled = false;
+      }
+    };
   </script>
+
 </body>
 </html>

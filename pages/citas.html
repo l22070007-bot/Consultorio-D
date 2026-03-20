@@ -217,21 +217,86 @@
     <div class="footer-bottom"><p>© 2025 DentalVita. Todos los derechos reservados.</p></div>
   </footer>
 
-  <script>
-    // Set minimum date to today
-    document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, where, Timestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
-    function submitCita() {
-      const nombre = document.getElementById('nombre').value;
-      const telefono = document.getElementById('telefono').value;
-      const fecha = document.getElementById('fecha').value;
-      const hora = document.getElementById('hora').value;
-      const servicio = document.getElementById('servicio').value;
+  const firebaseConfig = {
+    apiKey: "AIzaSyBXAPxkOT_JpDKo3CT_aabtNfTz-_OW7UM",
+    authDomain: "blackpink-c3818.firebaseapp.com",
+    projectId: "blackpink-c3818",
+    storageBucket: "blackpink-c3818.firebasestorage.app",
+    messagingSenderId: "726616231382",
+    appId: "1:726616231382:web:7b1c8902d89e5dc648a877"
+  };
 
-      if (!nombre || !telefono || !fecha || !hora || !servicio) {
-        alert('Por favor, completa todos los campos obligatorios (*).');
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Set minimum date to today
+  document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+  // Cargar citas del día en la tabla
+  async function cargarCitasHoy() {
+    const hoy = new Date().toISOString().split('T')[0];
+    const tbody = document.querySelector('.data-table tbody');
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Cargando...</td></tr>';
+
+    try {
+      const q = query(collection(db, 'citas'), where('fecha', '==', hoy));
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No hay citas para hoy.</td></tr>';
         return;
       }
+
+      tbody.innerHTML = '';
+      snapshot.forEach(doc => {
+        const d = doc.data();
+        tbody.innerHTML += `
+          <tr>
+            <td>${d.hora}</td>
+            <td>${d.nombre} ${d.apellidos}</td>
+            <td>${d.servicio}</td>
+            <td><span class="badge-status pendiente">Pendiente</span></td>
+          </tr>`;
+      });
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Error al cargar citas.</td></tr>';
+    }
+  }
+
+  cargarCitasHoy();
+
+  // Guardar cita en Firestore
+  window.submitCita = async function () {
+    const nombre = document.getElementById('nombre').value.trim();
+    const apellidos = document.getElementById('apellidos').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const fecha = document.getElementById('fecha').value;
+    const hora = document.getElementById('hora').value;
+    const servicio = document.getElementById('servicio').value;
+    const notas = document.getElementById('notas').value.trim();
+    const nuevo = document.getElementById('nuevo').checked;
+
+    if (!nombre || !telefono || !fecha || !hora || !servicio) {
+      alert('Por favor, completa todos los campos obligatorios (*).');
+      return;
+    }
+
+    const btn = document.querySelector('.form-submit .btn-primary');
+    btn.textContent = 'Guardando...';
+    btn.disabled = true;
+
+    try {
+      await addDoc(collection(db, 'citas'), {
+        nombre, apellidos, telefono, email,
+        fecha, hora, servicio, notas,
+        nuevo, estado: 'pendiente',
+        creadoEn: Timestamp.now()
+      });
 
       document.getElementById('successMsg').style.display = 'block';
       document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
@@ -241,7 +306,16 @@
       ['hora','servicio'].forEach(id => document.getElementById(id).selectedIndex = 0);
       document.getElementById('fecha').value = '';
       document.getElementById('nuevo').checked = false;
+
+      cargarCitasHoy();
+    } catch (e) {
+      alert('Error al guardar la cita. Intenta de nuevo.');
+      console.error(e);
+    } finally {
+      btn.textContent = 'Solicitar Cita';
+      btn.disabled = false;
     }
-  </script>
+  }
+</script>
 </body>
 </html>
